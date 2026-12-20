@@ -15,7 +15,6 @@ import html from '../style/icons/html.svg';
 import image from '../style/icons/image.svg';
 import javascript from '../style/icons/javascript.svg';
 import json from '../style/icons/json.svg';
-import jupyter from '../style/icons/jupyter.svg';
 import markdown from '../style/icons/markdown.svg';
 import pdf from '../style/icons/pdf.svg';
 import python from '../style/icons/python.svg';
@@ -53,10 +52,12 @@ export function markPromptCounts(): void {
   });
 }
 
-/** File type -> icon. Existing types get the icon, missing ones are added. */
+/**
+ * File type -> icon. Existing types get the icon, missing ones are added.
+ * Notebooks keep JupyterLab's own icon (clearer at 16px than Material's).
+ */
 const FILE_ICONS: [string, string, string[], string[]][] = [
   // name, svg, extensions and mime types (only used for new types)
-  ['notebook', jupyter, [], []],
   ['python', python, [], []],
   ['markdown', markdown, [], []],
   ['json', json, [], []],

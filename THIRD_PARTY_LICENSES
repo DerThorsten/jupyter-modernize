@@ -85,7 +85,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 -------------------------------------------------------------------------------
 File icons (style/icons/*.svg)
   Material Icon Theme, https://github.com/material-extensions/vscode-material-icon-theme
-  icons/*.svg, unchanged
+  icons/*.svg, unchanged except folder-base.svg (folder shape only, in the
+  colour of their folder.svg) and toml.svg (a darker T, readable on light
+  backgrounds)
 -------------------------------------------------------------------------------
 
 The MIT License (MIT)
