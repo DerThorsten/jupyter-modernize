@@ -32,6 +32,13 @@ import { Prec } from '@codemirror/state';
 import { keymap } from '@codemirror/view';
 import { DisposableSet } from '@lumino/disposable';
 
+import {
+  LOOK_CLASSES,
+  markPromptCounts,
+  setFileIcons,
+  setTabIcons
+} from './look';
+
 /** New default settings of other plugins (as in a site's overrides.json). */
 const DEFAULTS: { [plugin: string]: { [key: string]: any } } = {
   '@jupyterlab/apputils-extension:themes': { theme: 'VS Code Dark+' },
@@ -39,6 +46,11 @@ const DEFAULTS: { [plugin: string]: { [key: string]: any } } = {
     skipKernelRestartDialog: true
   },
   '@jupyterlab/completer-extension:manager': { autoCompletion: true },
+  // the command palette pops up at the top centre, as in VS Code
+  '@jupyterlab/apputils-extension:palette': { modal: true },
+  '@jupyterlab/terminal-extension:plugin': {
+    fontFamily: '"JetBrains Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace'
+  },
   '@jupyterlab/codemirror-extension:plugin': {
     defaultConfig: {
       lineNumbers: true,
@@ -118,9 +130,10 @@ async function setDefaults(
 
 /** All file paths below `path`, without hidden files and folders. */
 async function listFiles(app: JupyterFrontEnd, path = ''): Promise<string[]> {
-  const model = await app.serviceManager.contents.get(path);
+  // without content: true, JupyterLite gives a subfolder no content
+  const model = await app.serviceManager.contents.get(path, { content: true });
   const files: string[] = [];
-  for (const item of model.content) {
+  for (const item of model.content ?? []) {
     if (item.name.startsWith('.')) {
       continue;
     }
@@ -169,6 +182,31 @@ const plugin: JupyterFrontEndPlugin<void> = {
       name: 'jupyter-modernize:keymap',
       factory: () => EditorExtensionRegistry.createImmutableExtension(editorKeys)
     });
+
+    // The look (src/look.ts): all on at once, then as the settings say.
+    markPromptCounts();
+    const classes = Object.values(LOOK_CLASSES);
+    document.body.classList.add(...classes);
+    let restoreIcons: (() => void) | null = setFileIcons(app.docRegistry);
+    setTabIcons(app.shell, app.docRegistry, () => restoreIcons !== null);
+    settings
+      .load(plugin.id)
+      .then(own => {
+        const apply = () => {
+          for (const [key, cls] of Object.entries(LOOK_CLASSES)) {
+            document.body.classList.toggle(cls, own.composite[key] !== false);
+          }
+          if (own.composite.fileIcons === false && restoreIcons) {
+            restoreIcons(); // file browser and new tabs; open tabs keep theirs
+            restoreIcons = null;
+          } else if (own.composite.fileIcons !== false && !restoreIcons) {
+            restoreIcons = setFileIcons(app.docRegistry);
+          }
+        };
+        apply();
+        own.changed.connect(apply);
+      })
+      .catch(reason => console.warn('jupyter-modernize: settings', reason));
 
     for (const [id, values] of Object.entries(DEFAULTS)) {
       setDefaults(settings, id, values).catch(reason =>

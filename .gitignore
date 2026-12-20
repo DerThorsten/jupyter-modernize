@@ -5,5 +5,7 @@ lib/
 labextension/
 dist/
 _site/
+_site_*/
+__pycache__/
 *.tsbuildinfo
 .jupyterlite.doit.db

@@ -518,7 +518,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@jupyterlab/cells@npm:^4.7.0":
+"@jupyterlab/cells@npm:^4.4.0, @jupyterlab/cells@npm:^4.7.0":
   version: 4.7.0
   resolution: "@jupyterlab/cells@npm:4.7.0"
   dependencies:
@@ -668,7 +668,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@jupyterlab/docregistry@npm:^4.7.0":
+"@jupyterlab/docregistry@npm:^4.4.0, @jupyterlab/docregistry@npm:^4.7.0":
   version: 4.7.0
   resolution: "@jupyterlab/docregistry@npm:4.7.0"
   dependencies:
@@ -3341,8 +3341,10 @@ __metadata:
     "@jupyterlab/application": ^4.4.0
     "@jupyterlab/apputils": ^4.4.0
     "@jupyterlab/builder": ^4.4.0
+    "@jupyterlab/cells": ^4.4.0
     "@jupyterlab/codemirror": ^4.4.0
     "@jupyterlab/core-meta": ^4.6.0
+    "@jupyterlab/docregistry": ^4.4.0
     "@jupyterlab/notebook": ^4.4.0
     "@jupyterlab/settingregistry": ^4.4.0
     "@jupyterlab/ui-components": ^4.4.0

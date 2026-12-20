@@ -1,0 +1,213 @@
+/*
+ * The look of current editors. Each part is switched on by a class on body
+ * (settings fonts, flatCells, slimChrome). Colours only from --jp-* variables,
+ * so it works with every theme.
+ */
+
+/* ---------------------------------------------------------------- fonts */
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('./fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('./fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Inter;
+  src: url('./fonts/inter-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Inter;
+  src: url('./fonts/inter-latin-700-normal.woff2') format('woff2');
+  font-weight: 600 700;
+  font-display: swap;
+}
+
+body.mz-fonts {
+  --jp-code-font-family: 'JetBrains Mono', menlo, consolas, monospace;
+  --jp-code-font-family-default: 'JetBrains Mono', menlo, consolas, monospace;
+  --jp-ui-font-family: inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --jp-content-font-family: inter, system-ui, -apple-system, 'Segoe UI',
+    sans-serif;
+}
+
+body.mz-fonts .cm-content {
+  font-variant-ligatures: contextual;
+}
+
+/* ----------------------------------------------------------- flat cells */
+
+body.mz-flat-cells {
+  --jp-cell-prompt-width: 36px;
+  --jp-cell-collapser-width: 2px;
+}
+
+/* no boxes: no borders, no background on the selected cell */
+.mz-flat-cells .jp-Notebook .jp-Cell {
+  padding: 1px 4px;
+}
+
+.mz-flat-cells .jp-Notebook .jp-InputArea-editor,
+.mz-flat-cells .jp-Notebook .jp-Cell.jp-mod-active .jp-InputArea-editor,
+.mz-flat-cells
+  .jp-Notebook.jp-mod-editMode
+  .jp-Cell.jp-mod-active
+  .jp-InputArea-editor {
+  border: 0;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.mz-flat-cells .jp-Notebook .jp-Cell.jp-mod-selected {
+  background: transparent;
+}
+
+/* the accent bar marks the active cell: no focus ring around it */
+.mz-flat-cells .jp-Notebook.jp-mod-commandMode .jp-Cell.jp-mod-active:focus-visible {
+  box-shadow: none;
+}
+
+/* a thin accent bar on the active cell (JupyterLab's collapser) */
+.mz-flat-cells .jp-Notebook .jp-Cell .jp-Collapser {
+  border-radius: 1px;
+}
+
+.mz-flat-cells .jp-Notebook .jp-Cell.jp-mod-active .jp-Collapser {
+  background: var(--jp-brand-color1);
+}
+
+/* "12" in small dimmed type instead of "[12]:" (count from data-count) */
+.mz-flat-cells .jp-InputPrompt {
+  font-size: 0;
+  padding-right: 6px;
+  opacity: 0.55;
+}
+
+.mz-flat-cells .jp-InputPrompt::after {
+  content: attr(data-count);
+  font-family: var(--jp-code-font-family);
+  font-size: 10px;
+  color: var(--jp-ui-font-color2);
+}
+
+.mz-flat-cells .jp-OutputPrompt {
+  font-size: 0;
+}
+
+/* ---------------------------------------------------------- slim chrome */
+
+/* thin scrollbars on a transparent track */
+body.mz-slim,
+body.mz-slim * {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--jp-ui-font-color2) 40%, transparent)
+    transparent;
+}
+
+/* close buttons only on the current or hovered tab (and a dirty one) */
+.mz-slim
+  .lm-DockPanel-tabBar
+  .lm-TabBar-tab:not(.lm-mod-current, :hover, .jp-mod-dirty)
+  .lm-TabBar-tabCloseIcon {
+  visibility: hidden;
+}
+
+.mz-slim .lm-DockPanel-tabBar {
+  border-bottom: var(--jp-border-width) solid var(--jp-border-color2);
+}
+
+.mz-slim .lm-DockPanel-tabBar .lm-TabBar-tab {
+  border: 0;
+  background: transparent;
+}
+
+.mz-slim .lm-DockPanel-tabBar .lm-TabBar-tab.lm-mod-current {
+  background: var(--jp-layout-color0);
+}
+
+/* a compact toolbar */
+.mz-slim .jp-NotebookPanel-toolbar {
+  padding: 0 4px;
+}
+
+/* a slim status bar: kernel state, cursor position, ... */
+.mz-slim #jp-main-statusbar {
+  min-height: 22px;
+  font-size: 11px;
+  border-top: var(--jp-border-width) solid var(--jp-border-color2);
+  background: var(--jp-layout-color1);
+}
+
+/* ------------------------------ JupyterLab's splash (as the lite addon) */
+
+#jupyterlab-splash.dark {
+  background-color: #1e1e1e;
+}
+
+#jupyterlab-splash.light {
+  background-color: #fff;
+}
+
+#jupyterlab-splash.dark #moon1 .planet {
+  background-color: #569cd6;
+}
+
+#jupyterlab-splash.dark #moon2 .planet {
+  background-color: #c586c0;
+}
+
+#jupyterlab-splash.dark #moon3 .planet {
+  background-color: #4ec9b0;
+}
+
+#jupyterlab-splash.light #moon1 .planet {
+  background-color: #0070c1;
+}
+
+#jupyterlab-splash.light #moon2 .planet {
+  background-color: #af00db;
+}
+
+#jupyterlab-splash.light #moon3 .planet {
+  background-color: #267f99;
+}
+
+/* ------------------------------------------- command palette (modal) */
+
+.jp-ModalCommandPalette.jp-ThemedContainer {
+  top: 8px;
+  left: calc(50% - min(300px, 45vw));
+  width: min(600px, 90vw);
+  padding: 4px;
+  border: var(--jp-border-width) solid var(--jp-border-color1);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 35%);
+}
+
+.jp-ModalCommandPalette .lm-CommandPalette-search {
+  padding: 4px;
+}
+
+.jp-ModalCommandPalette .lm-CommandPalette-input {
+  border-radius: 4px;
+}
+
+.jp-ModalCommandPalette .lm-CommandPalette .lm-CommandPalette-item {
+  min-height: 24px;
+  border-radius: 4px;
+}
+
+.jp-ModalCommandPalette .lm-CommandPalette .lm-CommandPalette-item.lm-mod-active {
+  background: color-mix(in srgb, var(--jp-brand-color1) 30%, transparent);
+}

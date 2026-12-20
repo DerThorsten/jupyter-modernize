@@ -10,8 +10,9 @@ Deliberately opinionated: one package for a site, and it is set up.
   (indentation guides, highlighted occurrences of the selection, minimap)
 - VS Code / Sublime Text keybindings (below)
 - a *Clear and Rerun* button in the notebook toolbar
-- a more compact layout: flat tabs, thinner toolbars, cells without boxes
-  (colours come from the theme)
+- the look of current editors (below): JetBrains Mono and Inter, flat cells,
+  coloured file icons, a command palette at the top, slim scrollbars, tabs
+  and status bar, and a loading screen in the theme's colours
 - defaults: line numbers, code folding, bracket matching, auto-closing
   brackets, highlighted active line, rectangular selection, autocompletion
   as you type, no confirmation dialog on kernel restart
@@ -74,6 +75,42 @@ Notebook command-mode keys (`a`, `b`, `dd`, ...) are unchanged.
 
 Only colour values are taken; their licenses are in
 [THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES).
+
+## Look
+
+Each part can be switched off in *Settings → Settings Editor → Modernize*:
+
+| Setting      | Does                                                                 |
+| ------------ | -------------------------------------------------------------------- |
+| `fonts`      | JetBrains Mono (with ligatures) for code and outputs, Inter for the interface |
+| `flatCells`  | cells without boxes, a thin bar on the active cell, the execution count as a small `12` instead of `[12]:` |
+| `fileIcons`  | coloured file icons in the file browser and on tabs (open tabs change after reopening) |
+| `slimChrome` | thin scrollbars, close buttons only on the current or hovered tab, a slim status bar |
+
+The command palette opens at the top centre (JupyterLab's own setting
+*Command Palette → modal*). The fonts (latin subset, regular and bold) and the
+icons ([Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme))
+are part of the package; their licenses are in
+[THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES).
+
+### Loading screen (JupyterLite)
+
+The page shown while JupyterLite loads comes before any extension, so the
+Python package adds a JupyterLite addon: when `jupyter lite build` runs in an
+environment with jupyter-modernize installed, it gives that page the colours
+of VS Code Dark+ (VS Code Light+ for a browser that prefers light). Without
+the addon (the package not installed where the site is built), the page stays
+as JupyterLite makes it. Text and logo can be set in the site's
+`jupyter_lite_config.json`:
+
+```json
+{"ModernizeAddon": {"loading_text": "Starting the course...", "loading_logo": "logo.svg"}}
+```
+
+`loading_text` defaults to the site's `appName` (else JupyterLite's own
+text), `""` shows none. `loading_logo` is an `.svg` or `.png` next to that
+file. Both also work on the command line:
+`jupyter lite build --ModernizeAddon.loading_text="..."`.
 
 ## Development
 

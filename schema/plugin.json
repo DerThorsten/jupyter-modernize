@@ -1,6 +1,6 @@
 {
   "title": "Modernize",
-  "description": "VS Code / Sublime Text keybindings",
+  "description": "VS Code / Sublime Text keybindings and look",
   "jupyter.lab.shortcuts": [
     {
       "command": "apputils:activate-command-palette",
@@ -46,7 +46,32 @@
       }
     ]
   },
-  "properties": {},
+  "properties": {
+    "fonts": {
+      "title": "Fonts",
+      "description": "JetBrains Mono (with ligatures) for code and outputs, Inter for the interface",
+      "type": "boolean",
+      "default": true
+    },
+    "flatCells": {
+      "title": "Flat cells",
+      "description": "Cells without boxes, a thin bar on the active cell, a small execution count",
+      "type": "boolean",
+      "default": true
+    },
+    "fileIcons": {
+      "title": "File icons",
+      "description": "Coloured file icons (Material Icon Theme) in the file browser and on tabs; open tabs change after reopening",
+      "type": "boolean",
+      "default": true
+    },
+    "slimChrome": {
+      "title": "Slim chrome",
+      "description": "Thin scrollbars, close buttons only on the current or hovered tab, a slim status bar",
+      "type": "boolean",
+      "default": true
+    }
+  },
   "additionalProperties": false,
   "type": "object"
 }
