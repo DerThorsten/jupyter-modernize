@@ -3,8 +3,8 @@
 Make JupyterLab 4 and JupyterLite look and feel like VS Code / Sublime Text.
 Deliberately opinionated: one package for a site, and it is set up.
 
-- the [Monokai](https://github.com/DerThorsten/jupyter-monokai-theme) theme,
-  and three more themes modelled on popular editors (below)
+- VS Code Dark+ as the theme, and more themes modelled on popular editors
+  (below)
 - the editor features of
   [jupyter-codemirror-extras](https://github.com/DerThorsten/jupyter-codemirror-extras)
   (indentation guides, highlighted occurrences of the selection, minimap)
@@ -61,11 +61,13 @@ Notebook command-mode keys (`a`, `b`, `dd`, ...) are unchanged.
 
 ## Themes
 
-Monokai is the default. *Settings → Theme* also has:
+**VS Code Dark+** is the default. *Settings → Theme* has:
 
 - **VS Code Dark+** and **VS Code Light+**: colours from the default themes
   of VS Code ([microsoft/vscode](https://github.com/microsoft/vscode),
   `extensions/theme-defaults`, MIT)
+- **Monokai**, from
+  [jupyter-monokai-theme](https://github.com/DerThorsten/jupyter-monokai-theme)
 - **One Dark**: colours from Atom's default dark theme
   ([atom/atom](https://github.com/atom/atom), `packages/one-dark-syntax` and
   `packages/one-dark-ui`, MIT)

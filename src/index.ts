@@ -34,7 +34,7 @@ import { DisposableSet } from '@lumino/disposable';
 
 /** New default settings of other plugins (as in a site's overrides.json). */
 const DEFAULTS: { [plugin: string]: { [key: string]: any } } = {
-  '@jupyterlab/apputils-extension:themes': { theme: 'Monokai' },
+  '@jupyterlab/apputils-extension:themes': { theme: 'VS Code Dark+' },
   '@jupyterlab/apputils-extension:sessionDialogs': {
     skipKernelRestartDialog: true
   },
