@@ -4,7 +4,6 @@ import {
 } from '@jupyterlab/application';
 import {
   ICommandPalette,
-  ISessionContext,
   IThemeManager
 } from '@jupyterlab/apputils';
 import { INotebookTracker } from '@jupyterlab/notebook';
@@ -117,82 +116,6 @@ async function setDefaults(
   }
 }
 
-/** A CSS colour as #rrggbb, drawn over `background` (resolves alpha, color-mix). */
-function hex(color: string, background = '#ffffff'): string {
-  const ctx = document.createElement('canvas').getContext('2d')!;
-  ctx.fillStyle = background;
-  ctx.fillRect(0, 0, 1, 1);
-  ctx.fillStyle = color;
-  ctx.fillRect(0, 0, 1, 1);
-  const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
-  return '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('');
-}
-
-/**
- * The current theme: name, light or dark, and a few of its colours as
- * #rrggbb. These keys are the documented interface (README), keep them.
- */
-function themeData(themes: IThemeManager) {
-  const style = getComputedStyle(document.body);
-  const background = hex(style.getPropertyValue('--jp-layout-color0'));
-  const get = (name: string) =>
-    hex(style.getPropertyValue(`--jp-${name}`), background);
-  return {
-    name: themes.theme,
-    light: themes.theme ? themes.isLight(themes.theme) : true,
-    colors: {
-      background,
-      foreground: get('content-font-color1'),
-      muted: get('content-font-color2'),
-      grid: get('border-color1'),
-      accents: ['builtin', 'def', 'keyword', 'variable-2', 'number', 'string'].map(
-        name => get(`mirror-editor-${name}-color`)
-      )
-    }
-  };
-}
-
-/**
- * Tell a Python kernel the theme. A silent execute, not a comm: it is queued
- * before cells run after it (a comm opened by the kernel would be answered
- * only after all queued cells), so the first plot already has the theme.
- * The kernel keeps it in builtins.__jupyter_theme__ and calls the functions
- * in builtins.__jupyter_theme_hooks__ (see lite/content/jupyter_theme.py).
- */
-async function sendTheme(
-  context: ISessionContext,
-  themes: IThemeManager
-): Promise<void> {
-  const kernel = context.session?.kernel;
-  const info = await kernel?.info;
-  if (!kernel || info?.language_info.name !== 'python') {
-    return;
-  }
-  const data = JSON.stringify(JSON.stringify(themeData(themes)));
-  const code = [
-    'import builtins as _b, json as _j',
-    `_b.__jupyter_theme__ = _j.loads(${data})`,
-    "[_h(_b.__jupyter_theme__) for _h in getattr(_b, '__jupyter_theme_hooks__', [])]",
-    'del _b, _j'
-  ].join('\n');
-  await kernel.requestExecute({ code, silent: true, store_history: false })
-    .done;
-}
-
-/** Send the theme whenever the notebook's kernel is (again) ready. */
-function watchKernel(context: ISessionContext, themes: IThemeManager): void {
-  let sent = false;
-  context.kernelChanged.connect(() => (sent = false));
-  context.statusChanged.connect((_, status) => {
-    if (status !== 'idle') {
-      sent = sent && status === 'busy';
-    } else if (!sent) {
-      sent = true;
-      sendTheme(context, themes).catch(() => (sent = false));
-    }
-  });
-}
-
 /** All file paths below `path`, without hidden files and folders. */
 async function listFiles(app: JupyterFrontEnd, path = ''): Promise<string[]> {
   const model = await app.serviceManager.contents.get(path);
@@ -266,22 +189,8 @@ const plugin: JupyterFrontEndPlugin<void> = {
         }
         await app.commands.execute('notebook:clear-all-cell-outputs');
         await panel.sessionContext.restartKernel();
-        await sendTheme(panel.sessionContext, themes);
         await app.commands.execute('notebook:run-all-cells');
       }
-    });
-
-    // The kernel knows the theme (for plots), see sendTheme.
-    notebooks.widgetAdded.connect((_, panel) =>
-      watchKernel(panel.sessionContext, themes)
-    );
-    themes.themeChanged.connect(() => {
-      // the theme's CSS variables are in place a moment later
-      setTimeout(() => {
-        notebooks.forEach(panel => {
-          sendTheme(panel.sessionContext, themes).catch(() => undefined);
-        });
-      }, 500);
     });
 
     // Quick open: the command palette, with one "Open File" item per file.

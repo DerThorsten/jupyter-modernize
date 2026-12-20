@@ -73,49 +73,6 @@ Monokai is the default. *Settings → Theme* also has:
 Only colour values are taken; their licenses are in
 [THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES).
 
-### The theme in the kernel
-
-Plots can follow the theme. jupyter-modernize tells every Python kernel the
-current theme (name, light or dark, a few colours) when it starts and on
-every theme change; it stores it in `builtins.__jupyter_theme__`.
-[`lite/content/jupyter_theme.py`](lite/content/jupyter_theme.py) is a small
-helper for it, without dependencies: copy it next to your notebook, then
-
-```python
-import jupyter_theme
-jupyter_theme.use_matplotlib()  # matplotlib in the theme's colours
-```
-
-After switching the theme, re-run a cell to redraw its plot.
-
-`jupyter_theme.theme()` is the interface for any plotting library, a dict
-(colours as `#rrggbb`, `None` before a theme was sent):
-
-| Key                 | Value                                           |
-| ------------------- | ----------------------------------------------- |
-| `name`              | theme name, e.g. `"Monokai"`                    |
-| `light`             | `True` for a light theme                        |
-| `colors.background` | page / plot background                          |
-| `colors.foreground` | text                                            |
-| `colors.muted`      | secondary text (ticks)                          |
-| `colors.grid`       | borders, grid lines                             |
-| `colors.accents`    | six colours for data series (from the syntax colours) |
-
-`use_matplotlib()` is one adapter on top of it. Others would be a few lines,
-for example:
-
-```python
-c = jupyter_theme.theme()["colors"]
-# plotly: a layout template
-plotly.io.templates["jupyter"] = go.layout.Template(layout=dict(
-    paper_bgcolor=c["background"], plot_bgcolor=c["background"],
-    font_color=c["foreground"], colorway=c["accents"]))
-# altair: a theme config
-alt.themes.register("jupyter", lambda: {"config": {
-    "background": c["background"], "range": {"category": c["accents"]},
-    "axis": {"labelColor": c["muted"], "titleColor": c["foreground"], "gridColor": c["grid"]}}})
-```
-
 ## Development
 
 ```

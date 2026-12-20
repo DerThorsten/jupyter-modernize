@@ -3,8 +3,7 @@
 Open this file in the file editor to see the minimap, indentation guides,
 code folding and syntax highlighting at work.
 
-Usage in a notebook (colours from matplotlib's settings, e.g. the theme's
-after jupyter_theme.use_matplotlib())::
+Usage in a notebook (colours from matplotlib's settings)::
 
     import fancyplot
     fancyplot.gallery()
