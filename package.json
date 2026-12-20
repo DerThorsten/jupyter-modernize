@@ -1,0 +1,49 @@
+{
+  "name": "jupyter-modernize",
+  "version": "0.1.0",
+  "description": "Make JupyterLab and JupyterLite look and feel like VS Code / Sublime Text",
+  "license": "BSD-3-Clause",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DerThorsten/jupyter-modernize.git"
+  },
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "style": "style/index.css",
+  "files": [
+    "lib",
+    "schema",
+    "style"
+  ],
+  "scripts": {
+    "build": "tsc && jupyter labextension build --development True .",
+    "build:prod": "tsc && jupyter labextension build .",
+    "watch": "run-p watch:src watch:labextension",
+    "watch:src": "tsc -w --preserveWatchOutput",
+    "watch:labextension": "jupyter labextension watch ."
+  },
+  "dependencies": {
+    "@codemirror/commands": "^6.0.0",
+    "@codemirror/search": "^6.0.0",
+    "@codemirror/state": "^6.0.0",
+    "@codemirror/view": "^6.0.0",
+    "@jupyterlab/application": "^4.4.0",
+    "@jupyterlab/apputils": "^4.4.0",
+    "@jupyterlab/codemirror": "^4.4.0",
+    "@jupyterlab/notebook": "^4.4.0",
+    "@jupyterlab/settingregistry": "^4.4.0",
+    "@jupyterlab/ui-components": "^4.4.0",
+    "@lumino/disposable": "^2.0.0"
+  },
+  "devDependencies": {
+    "@jupyterlab/builder": "^4.4.0",
+    "@jupyterlab/core-meta": "^4.6.0",
+    "npm-run-all2": "^7.0.0",
+    "typescript": "~5.5.4"
+  },
+  "jupyterlab": {
+    "extension": true,
+    "schemaDir": "schema",
+    "outputDir": "labextension"
+  }
+}

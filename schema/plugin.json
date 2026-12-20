@@ -1,0 +1,52 @@
+{
+  "title": "Modernize",
+  "description": "VS Code / Sublime Text keybindings",
+  "jupyter.lab.shortcuts": [
+    {
+      "command": "apputils:activate-command-palette",
+      "keys": ["Accel Shift P"],
+      "selector": "body"
+    },
+    {
+      "command": "jupyter-modernize:quick-open",
+      "keys": ["Accel P"],
+      "selector": ".jp-LabShell"
+    },
+    {
+      "command": "codemirror:delete-line",
+      "keys": ["Accel D"],
+      "selector": ".cm-content",
+      "disabled": true
+    },
+    {
+      "command": "launcher:create",
+      "keys": ["Accel Shift L"],
+      "selector": "body",
+      "disabled": true
+    },
+    {
+      "command": "notebook:access-previous-history-entry",
+      "keys": ["Alt ArrowUp"],
+      "selector": ".jp-Notebook.jp-mod-editMode",
+      "disabled": true
+    },
+    {
+      "command": "notebook:access-next-history-entry",
+      "keys": ["Alt ArrowDown"],
+      "selector": ".jp-Notebook.jp-mod-editMode",
+      "disabled": true
+    }
+  ],
+  "jupyter.lab.toolbars": {
+    "Notebook": [
+      {
+        "name": "clear-restart-run-all",
+        "command": "jupyter-modernize:clear-restart-run-all",
+        "rank": 34
+      }
+    ]
+  },
+  "properties": {},
+  "additionalProperties": false,
+  "type": "object"
+}

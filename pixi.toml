@@ -1,0 +1,30 @@
+[workspace]
+name = "jupyter-modernize"
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "osx-64", "linux-64"]
+
+[dependencies]
+python = "3.12.*"
+nodejs = ">=20"
+jupyterlab = ">=4.4,<5"
+python-build = "*"
+hatchling = "*"
+pip = "*"
+jupyterlite-core = "*"
+jupyterlite-xeus = "*"
+
+[tasks]
+jlpm-install = "jlpm install"
+labextension = { cmd = "jlpm build:prod", depends-on = ["jlpm-install"] }
+# wheel in dist/
+build = { cmd = "python -m build --wheel --no-isolation", depends-on = ["labextension"] }
+# demo site in _site/: this extension from source, its dependencies
+# (jupyter-codemirror-extras, jupyter-monokai-theme) from PyPI
+lite-install = { cmd = "pip install .", depends-on = ["labextension"] }
+# development: JupyterLab on this extension's source, rebuilt on every change
+# (reload the page to see it). `develop` links labextension/ into the
+# environment, as `jupyter labextension develop` does for packages with
+# Python code.
+develop = { cmd = "rm -rf $CONDA_PREFIX/share/jupyter/labextensions/jupyter-modernize && ln -s $PIXI_PROJECT_ROOT/labextension $CONDA_PREFIX/share/jupyter/labextensions/jupyter-modernize", depends-on = ["labextension"] }
+watch = { cmd = "jlpm watch & jupyter lab", depends-on = ["develop"] }
+lite = { cmd = "jupyter lite build --contents content --output-dir ../_site", cwd = "lite", depends-on = ["lite-install"] }

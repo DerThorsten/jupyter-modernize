@@ -1,0 +1,58 @@
+@import url('./themes.css');
+
+/*
+ * A more compact layout, closer to VS Code. Sizes only: all colours come
+ * from the theme (set on body so it wins over the theme's :root values).
+ */
+body {
+  --jp-private-horizontal-tab-height: 28px;
+  --jp-toolbar-micro-height: 6px;
+  --jp-cell-prompt-width: 52px;
+  --jp-cell-collapser-width: 4px;
+  --jp-notebook-padding: 6px;
+}
+
+/* tabs: flat, no gaps, the current one marked by a line on top */
+.lm-DockPanel-tabBar .lm-TabBar-tab {
+  margin-left: 0;
+  border-radius: 0;
+  padding: 0 10px;
+}
+
+.lm-DockPanel-tabBar .lm-TabBar-tab.lm-mod-current {
+  box-shadow: inset 0 2px 0 var(--jp-brand-color1);
+}
+
+/* toolbars: thinner, no shadow */
+.jp-Toolbar {
+  min-height: 26px;
+  box-shadow: none;
+  border-bottom: var(--jp-border-width) solid var(--jp-border-color2);
+}
+
+.jp-Toolbar .jp-ToolbarButtonComponent {
+  height: 22px;
+}
+
+/* cells: no boxes around editors, a thin line marks the active cell */
+.jp-Notebook .jp-Cell {
+  padding: 2px 4px;
+}
+
+.jp-Notebook .jp-InputArea-editor {
+  border-color: transparent;
+  border-radius: 4px;
+}
+
+.jp-Notebook .jp-Cell.jp-mod-active .jp-InputArea-editor {
+  border-color: var(--jp-border-color2);
+}
+
+.jp-Notebook.jp-mod-editMode .jp-Cell.jp-mod-active .jp-InputArea-editor {
+  border-color: var(--jp-cell-editor-active-border-color);
+}
+
+.jp-InputPrompt,
+.jp-OutputPrompt {
+  font-size: var(--jp-ui-font-size0);
+}

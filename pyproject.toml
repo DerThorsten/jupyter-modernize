@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "jupyter-modernize"
+version = "0.1.0"
+description = "Make JupyterLab and JupyterLite look and feel like VS Code / Sublime Text"
+readme = "README.md"
+license = "BSD-3-Clause"
+license-files = ["LICENSE", "THIRD_PARTY_LICENSES"]
+requires-python = ">=3.9"
+dependencies = [
+    "jupyter-codemirror-extras",
+    "jupyter-monokai-theme",
+]
+classifiers = [
+    "Framework :: Jupyter",
+    "Framework :: Jupyter :: JupyterLab :: 4",
+    "Framework :: Jupyter :: JupyterLab :: Extensions :: Prebuilt",
+]
+
+[project.urls]
+Homepage = "https://github.com/DerThorsten/jupyter-modernize"
+
+# No Python code: the wheel only ships the prebuilt labextension
+# (run `jlpm build:prod` first).
+[tool.hatch.build.targets.wheel]
+bypass-selection = true
+# bypass-selection would also drop the shared-data directory below
+artifacts = ["share/jupyter/labextensions/**"]
+
+[tool.hatch.build.targets.wheel.shared-data]
+"labextension" = "share/jupyter/labextensions/jupyter-modernize"
+"install.json" = "share/jupyter/labextensions/jupyter-modernize/install.json"

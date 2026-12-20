@@ -1,0 +1,9 @@
+.pixi/
+node_modules/
+.yarn/
+lib/
+labextension/
+dist/
+_site/
+*.tsbuildinfo
+.jupyterlite.doit.db

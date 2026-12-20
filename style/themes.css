@@ -1,0 +1,177 @@
+/*
+ * The themes of jupyter-modernize. Each one is JupyterLab's own dark or light
+ * theme (loaded by src/index.ts) with the colours below on top. A theme only
+ * sets the palette (--mz-*); the shared block maps it to JupyterLab's
+ * variables. Colour values: see THIRD_PARTY_LICENSES.
+ */
+
+/* VS Code Dark+: microsoft/vscode extensions/theme-defaults (dark_vs, dark_plus) */
+body[data-jp-theme-name='VS Code Dark+'] {
+  --mz-bg: #1e1e1e;
+  --mz-bg-side: #252526;
+  --mz-bg-high: #2d2d2d;
+  --mz-border: #454545;
+  --mz-selection: #264f78;
+  --mz-fg: #d4d4d4;
+  --mz-comment: #6a9955;
+  --mz-accent: #007acc;
+  --mz-keyword: #569cd6;
+  --mz-control: #c586c0;
+  --mz-string: #ce9178;
+  --mz-number: #b5cea8;
+  --mz-function: #dcdcaa;
+  --mz-type: #4ec9b0;
+  --mz-variable: #9cdcfe;
+  --mz-error: #f44747;
+  --mz-warn: #d7ba7d;
+  --mz-success: #6a9955;
+  --jp-scrollbar-thumb-color: 121, 121, 121;
+}
+
+/* VS Code Light+: microsoft/vscode extensions/theme-defaults (light_vs, light_plus) */
+body[data-jp-theme-name='VS Code Light+'] {
+  --mz-bg: #ffffff;
+  --mz-bg-side: #f3f3f3;
+  --mz-bg-high: #e8e8e8;
+  --mz-border: #d4d4d4;
+  --mz-selection: #add6ff;
+  --mz-fg: #000000;
+  --mz-comment: #008000;
+  --mz-accent: #007acc;
+  --mz-keyword: #0000ff;
+  --mz-control: #af00db;
+  --mz-string: #a31515;
+  --mz-number: #098658;
+  --mz-function: #795e26;
+  --mz-type: #267f99;
+  --mz-variable: #001080;
+  --mz-error: #cd3131;
+  --mz-warn: #800000;
+  --mz-success: #098658;
+  --jp-scrollbar-thumb-color: 100, 100, 100;
+}
+
+/* One Dark: atom/atom packages/one-dark-syntax and one-dark-ui */
+body[data-jp-theme-name='One Dark'] {
+  --mz-bg: #282c34;
+  --mz-bg-side: #21252b;
+  --mz-bg-high: #353b45;
+  --mz-border: #181a1f;
+  --mz-selection: #3e4451;
+  --mz-fg: #abb2bf;
+  --mz-comment: #5c6370;
+  --mz-accent: #528bff;
+  --mz-keyword: #c678dd;
+  --mz-control: #c678dd;
+  --mz-string: #98c379;
+  --mz-number: #d19a66;
+  --mz-function: #61afef;
+  --mz-type: #e5c07b;
+  --mz-variable: #e06c75;
+  --mz-error: #e06c75;
+  --mz-warn: #d19a66;
+  --mz-success: #98c379;
+  --jp-scrollbar-thumb-color: 78, 86, 102;
+}
+
+/* shared: palette -> JupyterLab variables */
+body[data-jp-theme-name='VS Code Dark+'],
+body[data-jp-theme-name='VS Code Light+'],
+body[data-jp-theme-name='One Dark'] {
+  --jp-border-color0: var(--mz-border);
+  --jp-border-color1: var(--mz-border);
+  --jp-border-color2: var(--mz-border);
+  --jp-border-color3: var(--mz-bg-side);
+
+  --jp-ui-font-color0: var(--mz-fg);
+  --jp-ui-font-color1: var(--mz-fg);
+  --jp-ui-font-color2: color-mix(in srgb, var(--mz-fg) 65%, transparent);
+  --jp-ui-font-color3: color-mix(in srgb, var(--mz-fg) 45%, transparent);
+  --jp-content-font-color0: var(--mz-fg);
+  --jp-content-font-color1: var(--mz-fg);
+  --jp-content-font-color2: color-mix(in srgb, var(--mz-fg) 70%, transparent);
+  --jp-content-font-color3: color-mix(in srgb, var(--mz-fg) 50%, transparent);
+  --jp-content-link-color: var(--mz-accent);
+  --jp-content-link-visited-color: var(--mz-control);
+  --jp-content-link-hover-color: var(--mz-type);
+
+  --jp-layout-color0: var(--mz-bg);
+  --jp-layout-color1: var(--mz-bg);
+  --jp-layout-color2: var(--mz-bg-side);
+  --jp-layout-color3: var(--mz-bg-high);
+  --jp-layout-color4: var(--mz-comment);
+
+  --jp-brand-color0: var(--mz-accent);
+  --jp-brand-color1: var(--mz-accent);
+  --jp-brand-color2: color-mix(in srgb, var(--mz-accent) 60%, var(--mz-bg));
+  --jp-brand-color3: color-mix(in srgb, var(--mz-accent) 35%, var(--mz-bg));
+  --jp-brand-color4: color-mix(in srgb, var(--mz-accent) 15%, var(--mz-bg));
+  --jp-accent-color1: var(--mz-success);
+  --jp-warn-color1: var(--mz-warn);
+  --jp-error-color1: var(--mz-error);
+  --jp-success-color1: var(--mz-success);
+  --jp-info-color1: var(--mz-accent);
+
+  --jp-cell-editor-background: var(--mz-bg);
+  --jp-cell-editor-border-color: var(--mz-border);
+  --jp-cell-editor-box-shadow: none;
+  --jp-cell-editor-active-background: var(--mz-bg);
+  --jp-cell-editor-active-border-color: var(--mz-accent);
+  --jp-cell-prompt-not-active-font-color: var(--mz-comment);
+  --jp-cell-inprompt-font-color: var(--mz-accent);
+  --jp-cell-outprompt-font-color: var(--mz-warn);
+  --jp-notebook-select-background: var(--mz-bg);
+  --jp-notebook-multiselected-color: color-mix(in srgb, var(--mz-selection) 50%, transparent);
+
+  --jp-rendermime-error-background: color-mix(in srgb, var(--mz-error) 15%, transparent);
+  --jp-rendermime-table-row-background: var(--mz-bg-side);
+  --jp-rendermime-table-row-hover-background: var(--mz-selection);
+
+  --jp-toolbar-box-shadow: none;
+  --jp-input-background: var(--mz-bg-high);
+  --jp-input-active-box-shadow-color: color-mix(in srgb, var(--mz-accent) 40%, transparent);
+
+  --jp-editor-selected-background: var(--mz-selection);
+  --jp-editor-selected-focused-background: var(--mz-selection);
+  --jp-editor-cursor-color: var(--mz-fg);
+
+  --jp-mirror-editor-keyword-color: var(--mz-control);
+  --jp-mirror-editor-atom-color: var(--mz-keyword);
+  --jp-mirror-editor-number-color: var(--mz-number);
+  --jp-mirror-editor-def-color: var(--mz-function);
+  --jp-mirror-editor-variable-color: var(--mz-fg);
+  --jp-mirror-editor-variable-2-color: var(--mz-variable);
+  --jp-mirror-editor-variable-3-color: var(--mz-type);
+  --jp-mirror-editor-punctuation-color: var(--mz-fg);
+  --jp-mirror-editor-property-color: var(--mz-variable);
+  --jp-mirror-editor-operator-color: var(--mz-fg);
+  --jp-mirror-editor-comment-color: var(--mz-comment);
+  --jp-mirror-editor-string-color: var(--mz-string);
+  --jp-mirror-editor-string-2-color: var(--mz-string);
+  --jp-mirror-editor-meta-color: var(--mz-keyword);
+  --jp-mirror-editor-qualifier-color: var(--mz-type);
+  --jp-mirror-editor-builtin-color: var(--mz-type);
+  --jp-mirror-editor-bracket-color: var(--mz-fg);
+  --jp-mirror-editor-tag-color: var(--mz-keyword);
+  --jp-mirror-editor-attribute-color: var(--mz-variable);
+  --jp-mirror-editor-header-color: var(--mz-keyword);
+  --jp-mirror-editor-quote-color: var(--mz-comment);
+  --jp-mirror-editor-link-color: var(--mz-accent);
+  --jp-mirror-editor-error-color: var(--mz-error);
+  --jp-mirror-editor-hr-color: var(--mz-comment);
+
+  --jp-search-selected-match-background-color: var(--mz-accent);
+  --jp-search-selected-match-color: var(--mz-bg);
+  --jp-search-unselected-match-background-color: var(--mz-selection);
+  --jp-search-unselected-match-color: var(--mz-fg);
+
+  --jp-scrollbar-background-color: var(--mz-bg);
+  --jp-accept-color-normal: var(--mz-accent);
+  --jp-accept-color-hover: var(--mz-accent);
+  --jp-accept-color-active: var(--mz-accent);
+  --jp-warn-color-normal: var(--mz-error);
+  --jp-warn-color-hover: var(--mz-error);
+  --jp-warn-color-active: var(--mz-error);
+  --jp-focus-outline-color: var(--mz-accent);
+  --jp-switch-true-position-color: var(--mz-accent);
+}
